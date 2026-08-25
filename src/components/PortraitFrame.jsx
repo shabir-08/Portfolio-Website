@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Camera, Upload, UserCheck } from 'lucide-react';
 
 export default function PortraitFrame({ customPhotoUrl, onPhotoChange }) {
-  const [photoUrl, setPhotoUrl] = useState(customPhotoUrl || null);
+  const [photoUrl, setPhotoUrl] = useState("/images/profile.jpeg");
 
   const handleFileChange = (e) => {
     const file = e.target.files[0];
@@ -16,7 +16,7 @@ export default function PortraitFrame({ customPhotoUrl, onPhotoChange }) {
   return (
     <div className="relative w-full max-w-md mx-auto lg:max-w-none group">
       {/* Outer Editorial Container with Thin Purple Border (#7C3CFF) */}
-      <div className="relative aspect-[3/4] w-full bg-[#E5E5E2] border-2 border-[#7C3CFF] overflow-hidden shadow-2xl transition-all duration-300">
+      <div className="relative aspect-[3/4] w-full bg-[#E5E5E2] overflow-hidden shadow-2xl ...">
         {photoUrl ? (
           <img
             src={photoUrl}
@@ -58,16 +58,7 @@ export default function PortraitFrame({ customPhotoUrl, onPhotoChange }) {
         )}
 
         {/* Hover overlay with Upload button for user convenience */}
-        <label className="absolute bottom-4 right-4 bg-[#111111] text-white p-3 rounded-full cursor-pointer hover:bg-[#7C3CFF] transition-colors shadow-lg opacity-80 hover:opacity-100 flex items-center gap-2 text-xs font-mono z-20">
-          <Upload className="w-4 h-4" />
-          <span className="hidden group-hover:inline">Change Photo</span>
-          <input
-            type="file"
-            accept="image/*"
-            className="hidden"
-            onChange={handleFileChange}
-          />
-        </label>
+        
       </div>
 
       {/* Editorial shadow line frame */}
